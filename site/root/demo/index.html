@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decision Receipts — guided tour</title>
+<style>
+  :root{
+    --pdx-blue:#12406b; --pdx-blue-dark:#0b2c4a; --ink:#1f2430; --muted:#5a6472;
+    --paper:#f5f7fa; --card:#ffffff; --line:#dbe2ea; --accent:#1e40af; --amber-bg:#fef3c7;
+    --amber-ink:#92400e; --green:#166534;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.6 'Segoe UI',system-ui,sans-serif}
+  a{color:var(--accent)}
+  .banner{background:#7c2d12;color:#fff;padding:8px 16px;text-align:center;font:600 13px/1.5 'Segoe UI',sans-serif;position:relative;z-index:9999}
+  header{background:linear-gradient(160deg,var(--pdx-blue-dark),var(--pdx-blue));color:#fff;padding:56px 24px 48px;text-align:center}
+  header h1{font-size:44px;letter-spacing:-0.5px;line-height:1.15}
+  header .tag{font-size:20px;opacity:.92;margin-top:10px}
+  header .sub{max-width:760px;margin:18px auto 0;font-size:15.5px;opacity:.85}
+  header .sub strong{color:#fde68a}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 24px 64px}
+  .six{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:-28px auto 40px;max-width:900px;position:relative;box-shadow:0 8px 24px rgba(11,44,74,.12)}
+  .six h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+  .six ol{columns:2;column-gap:36px;padding-left:22px;font-size:15.5px}
+  .six li{margin-bottom:6px;break-inside:avoid}
+  .six li b{color:var(--pdx-blue)}
+  h2.section{font-size:26px;margin:36px 0 6px;color:var(--pdx-blue-dark)}
+  p.section-sub{color:var(--muted);margin-bottom:20px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);transition:box-shadow .15s,transform .15s}
+  .card:hover{box-shadow:0 10px 26px rgba(11,44,74,.14);transform:translateY(-2px)}
+  .card .num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--pdx-blue);color:#fff;font-weight:700;font-size:15px;flex:none}
+  .card .head{display:flex;align-items:center;gap:12px}
+  .card h3{font-size:18px;color:var(--pdx-blue-dark)}
+  .card p{font-size:14.5px;color:var(--muted)}
+  .card .go{margin-top:auto;font-weight:600;font-size:14px;color:var(--accent)}
+  .chip{display:inline-block;background:#eff6ff;color:#1e40af;border:1px solid #93c5fd;border-radius:999px;padding:1px 10px;font-size:12px;font-weight:600}
+  .chip.amber{background:var(--amber-bg);color:var(--amber-ink);border-color:#fcd34d}
+  .chip.today{background:#dcfce7;color:var(--green);border-color:#86efac}
+  .levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:8px}
+  .level{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pdx-blue);border-radius:10px;padding:16px 20px}
+  .level b{display:block;color:var(--pdx-blue-dark);margin-bottom:4px}
+  .level span{font-size:14.5px;color:var(--muted)}
+  blockquote{background:#eef3f8;border-left:5px solid var(--pdx-blue);border-radius:0 10px 10px 0;padding:16px 22px;margin:24px 0;font-size:15.5px}
+  blockquote .cite{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-style:normal}
+  footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;font-size:14px;color:var(--muted);text-align:center}
+  footer a{font-weight:600}
+  @media (max-width:640px){ .six ol{columns:1} header h1{font-size:32px} }
+</style>
+</head>
+<body>
+<div id="asd-demo-banner" class="banner">Concept demonstration — hypothetical AI use. Not an official City of Portland website or document. Built at a Portland civic hackathon, Aug 2026.</div>
+
+<header>
+  <h1>Decision Receipts</h1>
+  <div class="tag">Public decisions deserve receipts.</div>
+  <div class="sub">What portland.gov and the city's mailed decision notices would look like if algorithmic
+  involvement were disclosed natively — on the page, in plain language, with the full trace attached.
+  <strong>Every page here is real Portland markup; every AI system is hypothetical and labeled.</strong></div>
+</header>
+
+<div class="wrap">
+
+  <div class="six">
+    <h2>Every receipt answers six questions</h2>
+    <ol>
+      <li><b>What happened to me?</b></li>
+      <li><b>Was an automated system involved</b> — and which one?</li>
+      <li><b>What did it do</b> — and what was it <b>not allowed</b> to do?</li>
+      <li><b>What information did it use,</b> and where did it come from?</li>
+      <li><b>Who had final authority?</b></li>
+      <li><b>How do I challenge or correct it?</b></li>
+    </ol>
+  </div>
+
+  <h2 class="section">The tour</h2>
+  <p class="section-sub">Follow the numbers — this is the same path as the live demo.</p>
+
+  <div class="cards">
+    <a class="card" href="/ppd/zoning-land-use/news/notices/">
+      <div class="head"><span class="num">1</span><h3>The feed</h3></div>
+      <p>Portland's real public-notices page. One entry is different — find the marker:
+      <span class="chip">&#9679; Automated system disclosure</span></p>
+      <div class="go">Open the notices feed &rarr;</div>
+    </a>
+
+    <a class="card" href="/ppd/zoning-land-use/news/2026/8/8/notice-of-a-land-use-decision-lu-26-880412-ad/">
+      <div class="head"><span class="num">2</span><h3>The receipt</h3></div>
+      <p>Land-use decision LU 26-880412 AD. The six questions answered in plain language, the
+      city's own <b>High risk</b> tier, and the full timestamped trace — every step marked
+      <i>system</i> or <i>human</i>.</p>
+      <div class="go">Open the decision notice &rarr;</div>
+    </a>
+
+    <a class="card" href="/ppd/zoning-land-use/news/2026/8/8/notice-of-a-land-use-decision-lu-26-880412-ad-amended/">
+      <div class="head"><span class="num">3</span><h3>The correction</h3></div>
+      <p>City records said the house was built in 1923. It was 1993. Because the owner could see
+      the fact the system relied on, they could correct it — amended decision, condition dropped.
+      <b>Transparency with recourse.</b></p>
+      <div class="go">Open the amended decision &rarr;</div>
+    </a>
+
+    <a class="card" href="/transportation/photo-enforcement/citation-tsc-26-004417/">
+      <div class="head"><span class="num">4</span><h3>Today's example <span class="chip today">real program</span></h3></div>
+      <p>Portland's speed safety cameras are <b>real, present-day automated enforcement</b> — a
+      machine measures, a sworn officer decides, a citation lands in your mailbox. This is that
+      citation as a receipt. Only the instance is hypothetical; the automation is not.</p>
+      <div class="go">Open the citation receipt &rarr;</div>
+    </a>
+
+    <a class="card" href="/ai/inventory/development-review-triage/">
+      <div class="head"><span class="num">5</span><h3>The system record</h3></div>
+      <p>Behind every receipt: who runs the system, what it may and may not do, what data it
+      touches, what human review is required — and every decision it touched.</p>
+      <div class="go">Open the system record &rarr;</div>
+    </a>
+
+    <a class="card" href="/ai/inventory/">
+      <div class="head"><span class="num">6</span><h3>The inventory</h3></div>
+      <p>Portland's real AI inventory has one entry today. Registries in Amsterdam, the UK, and
+      NYC tell you about <i>systems</i>. None tell you about <i>your case</i>. Receipts are the
+      citizen-facing end of an inventory.</p>
+      <div class="go">Open the AI inventory &rarr;</div>
+    </a>
+
+    <a class="card" href="/demo/LU-26-880412-AD-DECISION-NOTICE.pdf">
+      <div class="head"><span class="num">7</span><h3>The mail</h3></div>
+      <p>The same case as it arrives in a mailbox: an 8-page decision notice with an
+      <b>Automated System Disclosure</b> section and <b>Exhibit H</b> — the trace, riding the
+      exhibits mechanism Portland's notices already use.</p>
+      <div class="go">Open the PDF &rarr;</div>
+    </a>
+
+    <a class="card" href="https://github.com/joshuasundance-swca/pdx-decision-receipts">
+      <div class="head"><span class="num">8</span><h3>The spine</h3></div>
+      <p>One trace, many renderers: the web receipt, the trace view, and the mailed Exhibit H all
+      render from one JSON file conforming to <b>decision-trace.schema.json</b>. A hypothetical
+      trace cannot pass as production — <code>status</code> is a required enum.</p>
+      <div class="go">Schema &amp; source on GitHub &rarr;</div>
+    </a>
+  </div>
+
+  <h2 class="section">Three disclosure levels, one source of truth</h2>
+  <div class="levels">
+    <div class="level"><b>L1 — the box</b><span>Six answers in plain language on the notice itself. Every load-bearing term defined where it's used.</span></div>
+    <div class="level"><b>L2 — factors &amp; provenance</b><span>What was considered and what was not, how much each factor mattered, which city system each fact came from, and what the human reviewer did.</span></div>
+    <div class="level"><b>L3 — the trace</b><span>The full timestamped event log — on the web as a trace view, in the mail as Exhibit H.</span></div>
+  </div>
+
+  <blockquote>
+    &ldquo;Automated decision-making without an appropriate level of human review, proportionate to the
+    risk, when outcomes could significantly affect an individual's health, safety, rights, or
+    financial well-being&rdquo; is a <b>prohibited use</b>.
+    <span class="cite">— City of Portland Administrative Rule BTS-4.04, &ldquo;Artificial Intelligence Use and Governance,&rdquo; effective March 6, 2026. Portland has the rule; receipts are the missing instrument.</span>
+  </blockquote>
+
+  <footer>
+    Built at <b>Claude Impact Portland</b>, August 8, 2026, with Claude Code and a fleet of subagents.<br>
+    <a href="https://github.com/joshuasundance-swca/pdx-decision-receipts">github.com/joshuasundance-swca/pdx-decision-receipts</a>
+    &nbsp;&middot;&nbsp; Not affiliated with or endorsed by the City of Portland.
+  </footer>
+
+</div>
+</body>
+</html>

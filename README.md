@@ -2,6 +2,10 @@
 
 **Public decisions deserve receipts.**
 
+**Live demo:** [huggingface.co/spaces/joshuasundance/pdx-decision-receipts](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts) — the tour starts at `/demo/`.
+
+![The receipt: a Portland land-use decision notice with a native Automated System Disclosure](docs/img/02-receipt.png)
+
 Portland already has the rule. Administrative Rule **BTS-4.04, "Artificial Intelligence Use and
 Governance," effective March 6, 2026**, requires public disclosure of AI use, a public inventory of
 approved systems, and human review proportionate to risk when an automated outcome could
@@ -45,9 +49,15 @@ exist, and each links to the other. The receipt is the thing that made the error
 
 ## What we built
 
+- **A guided tour** — [`/demo/`](site/root/demo/index.html) is the front door: the six questions,
+  the three levels, and numbered cards walking the whole click path.
 - **Cloned portland.gov surfaces, extended with disclosure components** — the Public Notices feed
   (one notice carries an "● Automated system disclosure" marker), a notice detail page carrying the
   full receipt, and the city's AI inventory page with hypothetical systems added beside the real row.
+- **A second receipt for automation that is real today** — Portland's speed safety cameras are
+  present-day automated enforcement: a machine measures speed and photographs the vehicle, and a
+  sworn officer must review the evidence before a citation issues. We rendered that citation as a
+  receipt (hypothetical instance, real program) — proof the problem isn't waiting for AI to arrive.
 - **A system record page** — *Development Review Triage* (hypothetical): purpose, operator,
   BTS-4.04 risk tier, an authority table of what the system can and cannot do, data sources, the
   human-review requirement, and the decisions it touched.
@@ -133,21 +143,38 @@ Full accounting in **[PROVENANCE.md](PROVENANCE.md)**.
 
 ## Run it
 
+Hosted: the [Hugging Face Space](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts)
+runs the Docker image below. Locally, either:
+
 ```bash
 npx serve site/root
+# or, exactly what the Space runs:
+docker build -t decision-receipts . && docker run -p 7860:7860 decision-receipts
 ```
 
-Then walk the click path (paths are relative to the served root; `serve` prints the port):
+Then open **`/demo/`** — the guided tour links every stop. Or walk the click path directly
+(paths are relative to the served root; `serve` prints the port):
 
 1. **Notices feed** — `/ppd/zoning-land-use/news/notices/` — find the one marked
    "● Automated system disclosure"
 2. **The notice** — `/ppd/zoning-land-use/news/2026/8/8/notice-of-a-land-use-decision-lu-26-880412-ad/`
    — the receipt, the trace, and *Report incorrect information* → the amended decision
-3. **The system record** — `/ai/inventory/development-review-triage/`
-4. **The inventory** — `/ai/inventory/`
+3. **Today's example** — `/transportation/photo-enforcement/citation-tsc-26-004417/` — a speed-camera
+   citation as a receipt (real program, hypothetical instance)
+4. **The system record** — `/ai/inventory/development-review-triage/`
+5. **The inventory** — `/ai/inventory/`
 
 The mailed document: [`pdf/LU-26-880412-AD-DECISION-NOTICE.pdf`](pdf/LU-26-880412-AD-DECISION-NOTICE.pdf).
 No network access is required for any of it.
+
+## The tour, in pictures
+
+| | |
+|---|---|
+| ![Guided tour hub](docs/img/00-demo-hub.png) | ![Notices feed with the disclosure marker](docs/img/01-notices-feed.png) |
+| The guided tour at `/demo/` | The real notices feed — one entry marked **● Automated system disclosure** |
+| ![The amended decision](docs/img/03-amended.png) | ![The system record](docs/img/04-system-record.png) |
+| The amended decision — the correction story | The system record: authority, data, human review |
 
 ## Repo map
 

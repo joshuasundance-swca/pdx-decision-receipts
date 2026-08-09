@@ -1,0 +1,89 @@
+{
+  "trace_id": "tsc-26-004417",
+  "status": "hypothetical",
+  "supersedes": null,
+  "superseded_by": null,
+  "decision": {
+    "case_number": "TSC 26-004417",
+    "type": "Photo Enforcement Citation Review — fixed speed safety camera",
+    "title": "Photo Enforcement Citation TSC 26-004417",
+    "site_address": "SE Division St at SE 130th Ave (eastbound), Portland, OR",
+    "decided_on": "2026-08-06",
+    "mailed_on": "2026-08-07",
+    "appeal_deadline": "2026-09-08"
+  },
+  "system": {
+    "id": "fixed-photo-enforcement",
+    "name": "Fixed Photo Enforcement (speed safety camera)",
+    "operator": "Portland Bureau of Transportation",
+    "version": "v2.1",
+    "risk_tier": "high",
+    "inventory_path": "/ai/inventory/"
+  },
+  "authority": {
+    "can": [
+      "Measure the speed of a passing vehicle",
+      "Photograph the vehicle and its license plate",
+      "Read the license plate automatically from the photograph",
+      "Look up the registered owner in vehicle registration records",
+      "Assemble an evidence packet and place it in a queue for review"
+    ],
+    "cannot": [
+      "Issue a citation",
+      "Determine who was driving the vehicle",
+      "Decide guilt or set the fine amount",
+      "Access any records about you beyond vehicle registration",
+      "Take any action at all without review by a sworn police officer"
+    ]
+  },
+  "information": {
+    "considered": [
+      { "item": "Measured vehicle speed, 47 mph in a posted 30 mph zone", "source": "Camera unit (radar speed measurement)" },
+      { "item": "Photographs of the vehicle and of the rear license plate", "source": "Camera unit" },
+      { "item": "License plate characters read automatically from the plate photograph", "source": "Camera unit (automated plate reading)" },
+      { "item": "Name and mailing address of the registered owner of the plate", "source": "Vehicle registration records" },
+      { "item": "Current calibration record for the camera unit", "source": "Camera unit maintenance record" }
+    ],
+    "not_considered": [
+      "Who was driving. The camera photographs the vehicle, not the person legally established as driving it.",
+      "Income",
+      "Demographics",
+      "Prior driving record or prior citations"
+    ]
+  },
+  "events": [
+    { "seq": 1, "ts": "2026-08-03T19:41:12-07:00", "actor": "system", "kind": "read", "summary": "The camera unit measured the speed of an eastbound vehicle on SE Division St at SE 130th Ave: 47 mph in a posted 30 mph zone." },
+    { "seq": 2, "ts": "2026-08-03T19:41:12-07:00", "actor": "system", "kind": "read", "summary": "The camera unit photographed the vehicle and its rear license plate. The photographs show the vehicle, not the driver." },
+    { "seq": 3, "ts": "2026-08-03T19:41:13-07:00", "actor": "system", "kind": "read", "summary": "The camera unit attached its current calibration record to the images and speed measurement." },
+    { "seq": 4, "ts": "2026-08-03T19:41:15-07:00", "actor": "system", "kind": "analyze", "summary": "Automated plate reading converted the plate photograph to plate characters. The reading was marked for confirmation by eye during review." },
+    { "seq": 5, "ts": "2026-08-03T22:10:03-07:00", "actor": "system", "kind": "read", "summary": "Looked up the registered owner of the plate in vehicle registration records to obtain a name and mailing address. No other record about any person was accessed." },
+    { "seq": 6, "ts": "2026-08-03T22:10:07-07:00", "actor": "system", "kind": "analyze", "summary": "Compared the measured speed to the posted limit at that location: 17 mph over." },
+    { "seq": 7, "ts": "2026-08-03T22:10:09-07:00", "actor": "system", "kind": "flag", "summary": "Flagged the event as a candidate violation because the measured speed exceeded the program's review threshold." },
+    { "seq": 8, "ts": "2026-08-03T22:10:11-07:00", "actor": "system", "kind": "recommend", "summary": "Assembled an evidence packet — photographs, speed measurement, plate reading, calibration record, registered owner — and placed it in the queue for sworn-officer review. No citation existed at this point." },
+    { "seq": 9, "ts": "2026-08-06T09:22:00-07:00", "actor": "human", "kind": "human_review", "summary": "A sworn Portland Police Bureau officer opened the packet and reviewed the photographs, the speed measurement, the calibration record, and the plate reading against the plate photograph." },
+    { "seq": 10, "ts": "2026-08-06T09:26:00-07:00", "actor": "human", "kind": "human_decision", "summary": "The reviewing officer confirmed the evidence and issued the citation. A citation exists only because a person decided to issue it." },
+    { "seq": 11, "ts": "2026-08-07T08:00:00-07:00", "actor": "human", "kind": "notice", "summary": "Citation TSC 26-004417 mailed to the registered owner at the address on file with vehicle registration." }
+  ],
+  "output": {
+    "recommendation": "Candidate speed violation, 17 mph over the posted limit. Evidence packet forwarded for sworn-officer review; the system did not issue anything.",
+    "factors": [
+      { "name": "Measured speed over posted limit", "detail": "47 mph measured in a posted 30 mph zone — 17 mph over.", "weight": "primary" },
+      { "name": "Plate reading", "detail": "Plate characters read automatically from the plate photograph, confirmed by eye during officer review.", "weight": "primary" },
+      { "name": "Calibration record", "detail": "The camera unit's calibration record was current at the time of the measurement.", "weight": "secondary" },
+      { "name": "Registered owner lookup", "detail": "Name and mailing address obtained from vehicle registration records for the purpose of mailing the citation.", "weight": "minor" }
+    ]
+  },
+  "human_decision": {
+    "role": "Reviewing Police Officer, Portland Police Bureau",
+    "action": "accepted",
+    "statement": "A sworn officer reviewed the photographs, the speed measurement, and the calibration record, confirmed the plate reading by eye, and issued the citation. The camera cannot issue a citation."
+  },
+  "challenge": {
+    "report_incorrect_information": "If a fact this system relied on is wrong, say so. Common examples: the plate was read incorrectly and the vehicle in the photograph is not yours; you sold or transferred the vehicle before the date of the violation; the registered-owner address is out of date; or you were not the driver. The camera photographs the vehicle, not the person driving it, so who was driving is not something this system established.",
+    "appeal": {
+      "to": "Respond to the citation to contest it in court. The citation itself states how and by when to respond, and the court handles the case from there.",
+      "deadline": "September 8, 2026",
+      "fee": "varies; listed on the citation"
+    }
+  }
+}
