@@ -1,0 +1,171 @@
+# Decision Receipts
+
+**Public decisions deserve receipts.**
+
+Portland already has the rule. Administrative Rule **BTS-4.04, "Artificial Intelligence Use and
+Governance," effective March 6, 2026**, requires public disclosure of AI use, a public inventory of
+approved systems, and human review proportionate to risk when an automated outcome could
+significantly affect someone. What no one has designed is the **instrument** — what a *resident*
+actually receives when an automated system touches their case. This repository builds that missing
+instrument, in Portland's own web and document language: the city's real pages and its real
+decision-notice format, extended with an Automated System Disclosure that renders from a
+machine-readable decision trace. This is a **concept demonstration**; every AI system, case, person,
+and statistic shown here is **hypothetical and labeled as such**.
+
+---
+
+## The idea
+
+Every algorithmically-influenced public decision generates a **receipt** that answers six questions
+in plain language:
+
+1. **What happened to me?**
+2. **Was an automated system involved — and which one?**
+3. **What did it do — and what was it *not allowed* to do?**
+4. **What information did it use, and where did that information come from?**
+5. **Who had final authority?**
+6. **How do I challenge or correct it?**
+
+The receipt renders at three disclosure levels, from the same source of truth:
+
+- **L1 — the box.** A plain-language six-answer summary on the notice itself. Every load-bearing
+  term is defined where it is used.
+- **L2 — factors and provenance.** What was considered and what was not, which factors mattered and
+  how much, which city systems the data came from, and what the human reviewer did.
+- **L3 — the trace.** The full timestamped event log, each event marked *system* or *human*.
+  On the web it is a trace view; in the mailed document it is delivered as **Exhibit H**, riding
+  the exhibits mechanism Portland's decision notices already use.
+
+**Transparency without recourse is not governance.** Every receipt carries *Report incorrect
+information* alongside the appeal path. The demo case shows why that matters: city records list the
+house as built in 1923, the triage system flags a possible unidentified historic resource on that
+basis, and a condition of approval is attached. The owner reports the error — the house was built in
+1993 — and an **amended decision** supersedes the original with the condition removed. Both traces
+exist, and each links to the other. The receipt is the thing that made the error findable.
+
+## What we built
+
+- **Cloned portland.gov surfaces, extended with disclosure components** — the Public Notices feed
+  (one notice carries an "● Automated system disclosure" marker), a notice detail page carrying the
+  full receipt, and the city's AI inventory page with hypothetical systems added beside the real row.
+- **A system record page** — *Development Review Triage* (hypothetical): purpose, operator,
+  BTS-4.04 risk tier, an authority table of what the system can and cannot do, data sources, the
+  human-review requirement, and the decisions it touched.
+- **A decision-notice PDF** — a fictional Type II Adjustment Review notice that mirrors the city's
+  real format section for section, with a new **AUTOMATED SYSTEM DISCLOSURE** section and
+  **Exhibit H: Automated System Disclosure**, whose second part is the decision trace itself.
+- **A JSON Schema** — [`schema/decision-trace.schema.json`](schema/decision-trace.schema.json).
+  Every surface above renders from a conforming trace in [`data/`](data/). **One trace, many
+  renderers** is the technical claim: the web receipt, the trace view, and the mailed Exhibit H are
+  three renderings of one file, not three hand-written documents that must be kept in sync.
+
+## Grounded in Portland's real rule
+
+Verbatim, from BTS-4.04 (City of Portland Administrative Rule, Technology Services):
+
+> "Promote transparency by communicating the purpose and use of AI systems to staff and the public,
+> including through inventories or summaries of approved uses, consistent with City privacy and
+> security requirements."
+
+> "AI systems that interact with the public or influence public-facing services must clearly
+> communicate when AI is used, consistent with the transparency expectations outlined in the City's
+> AI Usage Guidelines and applicable risk-based review requirements."
+
+And, listed under **Prohibited Uses**:
+
+> "Automated decision-making without an appropriate level of human review, proportionate to the
+> risk, when outcomes could significantly affect an individual's health, safety, rights, or
+> financial well-being."
+
+The rule's record line reads: *"Adopted by City Administrator as a Final Rule, effective March 6,
+2026."*
+
+Portland's real AI inventory today lists **one** system — Microsoft Copilot Chat Basic, for "All
+City staff (except Police)", used for "Drafting documents, analyzing information, brainstorming
+ideas." Everything else on our inventory page is a labeled hypothetical extrapolation. That is the
+point: the interface should exist *before* the systems arrive.
+
+**Portland's lineage on this question:** 2019 Privacy and Information Protection Principles
+(Resolution 37437, adopted June 19, 2019) → September 9, 2020 facial-recognition bans (Ordinances
+190113 and 190114) → February 1, 2023 surveillance-technology resolution (Resolution 37608), which
+directed an "initial assessment of the impacts of Automated Decision Systems on Portlanders,
+visitors, and City staff" → November 19, 2025 algorithmic rent-setting ban (Ordinance 192122) →
+2026: BTS-4.04 and the public AI inventory. Portland has been building toward this instrument for
+seven years.
+
+## We didn't invent this — we assembled it
+
+The honest position, after an adversarial prior-art hunt (verdict: the broad claim was **weakened,
+then narrowed to survive**):
+
+- **France already ships the thin version.** Article L311-3-1 of the Code des relations entre le
+  public et l'administration requires an explicit mention in an administrative decision letter when
+  the decision was made on the basis of an algorithmic treatment, plus the right to request the
+  rules used. It names the algorithm; it does not give you your case's data, factors, or trace.
+- **The United States has done this since 1970 — for credit.** FCRA adverse-action notices must tell
+  you that a computer-generated score was used, identify the source, and state your dispute rights,
+  on the notice itself.
+- **Requirements exist without a designed artifact.** Canada's Directive on Automated
+  Decision-Making and OMB M-24-10 require notice and recourse in the abstract.
+- **Registries exist.** Amsterdam's algorithm register, the UK's Algorithmic Transparency Recording
+  Standard, NYC Local Law 35 reporting, Portland's own inventory — all catalogue *systems*, not
+  *decisions*.
+- **The lab has prototyped it.** "Why the Fine, AI?" (CHI 2024) built a physical kiosk that printed
+  an explanation receipt for a simulated government fine and user-tested it. So: not "never
+  prototyped."
+
+What exists nowhere: the **full per-case account — what the system did and was not allowed to do,
+the data it used, the human who decided, and how to challenge and correct it — with a
+machine-readable trace as an appendix, embedded in the resident's existing notice, on the web and in
+the mail.** That assembly is this project.
+
+## What's real vs. hypothetical
+
+| Real | Hypothetical (labeled on every surface) |
+|---|---|
+| Cloned portland.gov markup, styling, and page structure | All three AI systems, including *Development Review Triage* |
+| BTS-4.04 quotes and effective date, from the city's published rule | Case **LU 26-880412 AD** and its amended version |
+| The Microsoft Copilot Chat Basic inventory row | Every person named — applicant, owners, and planner "Alex Rivera" |
+| Land-use notice format, fields, and appeal mechanics ($250 fee, Hearings Officer, 14–21 day appeal windows) | Every statistic on the system record page |
+| Portland's ordinance/resolution history | Every decision trace in `data/` (`"status": "hypothetical"` is required by the schema) |
+
+Full accounting in **[PROVENANCE.md](PROVENANCE.md)**.
+
+## Run it
+
+```bash
+npx serve site/root
+```
+
+Then walk the click path (paths are relative to the served root; `serve` prints the port):
+
+1. **Notices feed** — `/ppd/zoning-land-use/news/notices/` — find the one marked
+   "● Automated system disclosure"
+2. **The notice** — `/ppd/zoning-land-use/news/2026/8/8/notice-of-a-land-use-decision-lu-26-880412-ad/`
+   — the receipt, the trace, and *Report incorrect information* → the amended decision
+3. **The system record** — `/ai/inventory/development-review-triage/`
+4. **The inventory** — `/ai/inventory/`
+
+The mailed document: [`pdf/LU-26-880412-AD-DECISION-NOTICE.pdf`](pdf/LU-26-880412-AD-DECISION-NOTICE.pdf).
+No network access is required for any of it.
+
+## Repo map
+
+| Path | What's there |
+|---|---|
+| [`SPEC.md`](SPEC.md) | The ratified build spec: what we're building and how we'd know it's right |
+| [`PROVENANCE.md`](PROVENANCE.md) | What was cloned, what informed the formats, what is fictional |
+| [`docs/demo.md`](docs/demo.md) | The presentation script, with timings |
+| [`schema/decision-trace.schema.json`](schema/decision-trace.schema.json) | The decision-trace schema — the spine |
+| [`data/`](data/) | Conforming traces: the original decision and its amendment |
+| [`site/root/`](site/root/) | The cloned-and-extended portland.gov surfaces |
+| `pdf/` | The rendered decision notice with Exhibit H |
+| [`tools/`](tools/) | Mirror, screenshot, and PDF-render scripts |
+
+## Credits
+
+Built at **Claude Impact Portland**, August 8, 2026, with Claude Code and a fleet of subagents.
+
+Cloned page content and design are © City of Portland and are reproduced here for a labeled concept
+demonstration; quoted policy text is the City's. Our code, schema, and documents are MIT-licensed.
+Nothing in this repository is affiliated with, endorsed by, or produced by the City of Portland.

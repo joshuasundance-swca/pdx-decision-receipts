@@ -4,9 +4,12 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
-data/
 scratch/
 .env
 dist/
 *.egg-info/
 checkpoint*.local.md
+
+node_modules/
+LU-26-*---DECISION-NOTICE-*.pdf
+POLICY_*.pdf

@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notice of a Type II Decision — LU 26-880412 AD (Concept Demonstration)</title>
+<style>
+  @page { size: Letter; }
+
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    font-family: Georgia, "Century Schoolbook", "Book Antiqua", "Times New Roman", serif;
+    font-size: 10.5pt;
+    line-height: 1.34;
+    color: #000;
+    margin: 0;
+  }
+
+  p { margin: 0 0 8pt 0; text-align: left; }
+
+  /* ---------- Letterhead ---------- */
+  .letterhead {
+    border: 1.25pt solid #333;
+    background: #f2f2f2;
+    padding: 7pt 10pt 6pt 10pt;
+    text-align: center;
+    margin-bottom: 14pt;
+  }
+  .letterhead .org {
+    font-weight: bold;
+    font-size: 12pt;
+    letter-spacing: .02em;
+  }
+  .letterhead .addr {
+    font-size: 8.5pt;
+    margin-top: 3pt;
+    color: #222;
+  }
+
+  /* ---------- Section band bars ---------- */
+  .band {
+    background: #e4e4e4;
+    border-top: 0.75pt solid #8a8a8a;
+    border-bottom: 0.75pt solid #8a8a8a;
+    padding: 2.5pt 6pt;
+    margin: 13pt 0 7pt 0;
+    font-weight: bold;
+    font-size: 10.5pt;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    break-after: avoid;
+  }
+  .band.sub {
+    background: #efefef;
+    font-size: 9.5pt;
+    letter-spacing: .05em;
+  }
+  .band.disclosure {
+    background: #dcdcdc;
+    border-top: 1.5pt solid #444;
+    border-bottom: 1.5pt solid #444;
+  }
+
+  /* ---------- Header block (Date/To/From) ---------- */
+  .hdrblock { margin-bottom: 12pt; }
+  .hdrblock .row { display: grid; grid-template-columns: 0.72in 1fr; }
+  .hdrblock .k { font-weight: bold; }
+  .hdrblock .cont { padding-left: 0.72in; }
+
+  /* ---------- Doc title ---------- */
+  h1.notice-title {
+    font-size: 12pt;
+    font-weight: bold;
+    font-variant: small-caps;
+    letter-spacing: .04em;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    margin: 12pt 0 9pt 0;
+    text-align: left;
+  }
+
+  .casefile {
+    font-weight: bold;
+    font-size: 11.5pt;
+    letter-spacing: .03em;
+    margin: 12pt 0 4pt 0;
+  }
+
+  /* ---------- Label / value rows ---------- */
+  .kv { display: grid; grid-template-columns: 1.75in 1fr; row-gap: 2.5pt; }
+  .kv > .k { font-weight: bold; }
+  .kv > .v { }
+  .kv.narrow { grid-template-columns: 1.45in 1fr; }
+  .kv.wide { grid-template-columns: 2.15in 1fr; }
+
+  .blocklabel { font-weight: bold; margin-top: 8pt; }
+
+  h3.crit {
+    font-size: 10.5pt;
+    font-weight: bold;
+    margin: 10pt 0 3pt 0;
+    break-after: avoid;
+  }
+  .findings { margin: 0 0 8pt 0; }
+  .findings .fl { font-style: italic; font-weight: bold; }
+
+  ul { margin: 0 0 8pt 0; padding-left: 18pt; }
+  li { margin-bottom: 3.5pt; }
+
+  ol.cond { margin: 0 0 8pt 0; padding-left: 20pt; }
+  ol.cond > li { margin-bottom: 6pt; }
+
+  .sig {
+    font-family: "Segoe Script", "Brush Script MT", "Lucida Handwriting", cursive;
+    font-size: 15pt;
+    padding: 0 10pt;
+    border-bottom: 0.75pt solid #000;
+  }
+
+  .signblock { margin-top: 12pt; }
+  .signblock div { margin-bottom: 4pt; }
+
+  .smallnote { font-size: 8.5pt; color: #222; }
+
+  /* ---------- Trace table ---------- */
+  table.trace {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    margin-top: 4pt;
+  }
+  table.trace th, table.trace td {
+    border: 0.5pt solid #666;
+    padding: 3pt 4pt;
+    vertical-align: top;
+    text-align: left;
+  }
+  table.trace thead th {
+    background: #d9d9d9;
+    font-weight: bold;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    font-size: 7.5pt;
+  }
+  table.trace tr.sysrow td { background: #fafafa; }
+  table.trace tr.flagrow td { background: #f0ede2; font-weight: bold; }
+  table.trace tr.humanrow td { background: #ffffff; }
+  table.trace td.seq { text-align: center; width: 0.32in; }
+  table.trace td.ts { width: 1.02in; white-space: nowrap; }
+  table.trace td.actor { width: 1.05in; }
+  table.trace td.action { width: 1.15in; }
+  thead { display: table-header-group; }
+
+  .pagebreak { break-before: page; }
+
+  .exhibit-title {
+    font-size: 12pt;
+    font-weight: bold;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    margin: 0 0 3pt 0;
+  }
+  .exhibit-sub { font-size: 9pt; color: #333; margin-bottom: 10pt; }
+
+  .rule { border-bottom: 1.5pt solid #444; margin: 3pt 0 10pt 0; }
+
+  .qa { margin-bottom: 8pt; }
+  .qa .q { font-weight: bold; font-style: italic; }
+
+  .statgrid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    border: 0.5pt solid #666;
+    margin-top: 4pt;
+  }
+  .statgrid > div {
+    border-right: 0.5pt solid #666;
+    padding: 5pt 4pt;
+    text-align: center;
+  }
+  .statgrid > div:last-child { border-right: none; }
+  .statgrid .n { font-size: 13pt; font-weight: bold; display: block; }
+  .statgrid .l { font-size: 7pt; text-transform: uppercase; letter-spacing: .04em; color: #333; }
+
+  .avoid { break-inside: avoid; }
+</style>
+</head>
+<body>
+
+<!-- ============ FIRST-PAGE LETTERHEAD (text only, no seal) ============ -->
+<div class="letterhead">
+  <div class="org">City of Portland, Oregon &mdash; Portland Permitting &amp; Development</div>
+  <div class="addr">1900 SW Fourth Avenue &middot; Portland, Oregon 97201 &nbsp;|&nbsp; 503-823-7300 &nbsp;|&nbsp; www.portland.gov/ppd</div>
+</div>
+
+<!-- ============ 1. DATE / TO / FROM ============ -->
+<div class="hdrblock">
+  <div class="row"><span class="k">Date:</span><span>August 8, 2026</span></div>
+  <div class="row"><span class="k">To:</span><span>Interested Person</span></div>
+  <div class="row"><span class="k">From:</span><span>Alex Rivera, Land Use Services</span></div>
+  <div class="cont">503-555-0164</div>
+</div>
+
+<!-- ============ 2. TITLE ============ -->
+<h1 class="notice-title">Notice of a Type II Decision in Your Neighborhood</h1>
+
+<!-- ============ 3. INTRO ============ -->
+<p>Portland Permitting &amp; Development has approved a proposal in your neighborhood. The mailed
+copy of this document is only a summary of the decision. The reasons for the decision and
+responses to any public comments are included in the version located on the PP&amp;D website
+https://www.portland.gov/ppd/zoning-land-use/news/notices. Enter the land use case file
+number in the keyword search. If you disagree with the decision, you can appeal. Information
+on how to appeal the decision is included at the end of this decision.</p>
+
+<!-- ============ 4. CASE FILE NUMBER ============ -->
+<div class="casefile">CASE FILE NUMBER: LU 26-880412 AD</div>
+
+<!-- ============ 5. GENERAL INFORMATION ============ -->
+<div class="band">General Information</div>
+
+<div class="kv">
+  <div class="k">Applicant:</div>
+  <div class="v">Casey Tran | Bridgetown Design Co.<br>1140 SE Morrison St, Suite 210 | Portland, OR 97214</div>
+
+  <div class="k">Property Owners:</div>
+  <div class="v">Jordan &amp; Amara Wells<br>4736 SE Ramona St | Portland, OR 97206</div>
+
+  <div class="k">Site Address:</div>
+  <div class="v">4736 SE Ramona St.</div>
+
+  <div class="k">Neighborhood:</div>
+  <div class="v">Creston-Kenilworth</div>
+
+  <div class="k">Zoning:</div>
+  <div class="v">R5 (Residential 5,000)</div>
+
+  <div class="k">Case Type:</div>
+  <div class="v">AD (Adjustment Review)</div>
+
+  <div class="k">Procedure:</div>
+  <div class="v">Type II, an administrative decision with appeal to the Hearings Officer</div>
+</div>
+
+<div class="blocklabel">Proposal:</div>
+<p>The property owners plan to convert an existing detached garage at the rear of the site into an
+accessory dwelling unit, including a 120 square foot addition on the east side of the structure to
+accommodate a bathroom and stair. The Portland Zoning Code requires a 5 foot side setback for this
+structure. The applicant requests one Adjustment to reduce the required east side setback from
+5 feet to 3 feet 6 inches (PZC 33.110.250). As justification for the requested Adjustment, the
+applicant points to the location of the existing garage foundation, which the proposal retains, and
+to the alignment of the addition with the existing east wall of the structure.</p>
+
+<div class="blocklabel">Relevant Approval Criteria:</div>
+<p>To be approved, this proposal must comply with the Adjustment Review approval criteria in
+Zoning Code Section 33.805.040.A-F.</p>
+
+<!-- ============ 6. ANALYSIS ============ -->
+<div class="band">Analysis</div>
+
+<p><b>Site and Vicinity:</b> The site is a 5,000 square foot interior lot on the south side of SE
+Ramona St, developed with a one-and-one-half story single-dwelling residence and a detached garage
+at the rear accessed from the alley. Surrounding development is predominantly single-dwelling
+residential of similar scale and vintage. City property records list the home as built in 1923; this
+year-built value originates from a County Assessor data import and has not been independently
+confirmed by field survey.</p>
+
+<p><b>Zoning:</b> The R5 zone is a single-dwelling residential zone intended to preserve land for
+housing and to provide housing opportunity for individual households. Accessory dwelling units are
+allowed by right in the R5 zone subject to the development standards of Chapter 33.205.</p>
+
+<p><b>Land Use History:</b> City records indicate no prior land use reviews for this site.</p>
+
+<p><b>Agency Review:</b> A "Notice of Proposal in Your Neighborhood" was mailed July 15, 2026. The
+following Bureaus have responded:</p>
+<ul>
+  <li>The Bureau of Environmental Services responded with no objection to the proposal.</li>
+  <li>The Bureau of Transportation Engineering responded with no objection to the proposal.</li>
+  <li>The Water Bureau responded with no objection to the proposal.</li>
+  <li>The Fire Bureau responded with no objection to the proposal.</li>
+  <li>The Site Development Section of PP&amp;D responded with no objection to the proposal.</li>
+  <li>The Life Safety Plan Review Section of PP&amp;D responded with no objection to the proposal.</li>
+  <li><b>PP&amp;D Development Review Triage (automated system, pilot)</b> screened the application
+      and recommended enhanced review. See <b>AUTOMATED SYSTEM DISCLOSURE</b> below and
+      <b>Exhibit H</b>.</li>
+</ul>
+
+<p><b>Neighborhood Review:</b> A Notice of Proposal in Your Neighborhood was mailed on
+July 15, 2026. No written responses have been received from either the Neighborhood Association or
+notified property owners in response to the proposal.</p>
+
+<!-- ============ 7. APPROVAL CRITERIA ============ -->
+<div class="band">Zoning Code Approval Criteria</div>
+
+<p>Adjustment requests are reviewed against the approval criteria of Section 33.805.040.A through F.
+The applicable criteria and staff findings are set out below.</p>
+
+<h3 class="crit">A. Granting the Adjustment will equally or better meet the purpose of the regulation to be modified.</h3>
+<p class="findings"><span class="fl">Findings:</span> The purpose of the side setback standard is to
+maintain light, air, and separation between structures and to provide access for maintenance. The
+proposed 3 foot 6 inch setback retains a maintainable side yard, and the addition does not extend
+above the existing roofline of the garage. Staff finds the purpose of the regulation is equally met.
+<b>This criterion is met.</b></p>
+
+<h3 class="crit">B. If in a residential zone, the proposal will not significantly detract from the livability or appearance of the residential area, or if in an OS, C, E, or I zone, the proposal will be consistent with the classifications of the adjacent streets and the desired character of the area.</h3>
+<p class="findings"><span class="fl">Findings:</span> The structure is an existing detached garage at
+the rear of the lot, screened from SE Ramona St by the primary dwelling. The 120 square foot addition
+is modest in scale and is finished in materials matching the existing structure. Staff finds the
+proposal will not significantly detract from the livability or appearance of the residential area.
+<b>This criterion is met.</b></p>
+
+<h3 class="crit">C. If more than one Adjustment is being requested, the cumulative effect of the Adjustments results in a project which is still consistent with the overall purpose of the zone.</h3>
+<p class="findings"><span class="fl">Findings:</span> Only one Adjustment is requested with this
+application. <b>This criterion is not applicable.</b></p>
+
+<h3 class="crit">D. City-designated scenic resources and historic resources are preserved.</h3>
+<p class="findings"><span class="fl">Findings:</span> The site is not within a scenic resource
+overlay and the structure is not listed on the Historic Resource Inventory. However, because City
+property records show construction in 1923, the automated screening described in the AUTOMATED
+SYSTEM DISCLOSURE section below flagged the structure as a potential unidentified historic
+resource. Staff reviewed the flag, found the underlying record plausible but unconfirmed, and added
+Condition B requiring a historic resource assessment prior to building permit issuance so that this
+criterion is preserved pending that assessment. <b>This criterion is met as conditioned.</b></p>
+
+<h3 class="crit">E. Any impacts resulting from the Adjustment are mitigated to the extent practical.</h3>
+<p class="findings"><span class="fl">Findings:</span> The reduced setback affects a single interior
+side lot line abutting a similarly developed residential lot. The addition is single-story, contains
+no windows facing the east property line, and drains to the site rather than across the property
+line. Staff finds impacts are mitigated to the extent practical. <b>This criterion is met.</b></p>
+
+<h3 class="crit">F. If in an environmental zone, the proposal has as few significant detrimental environmental impacts on the resource and resource values as is practicable.</h3>
+<p class="findings"><span class="fl">Findings:</span> The site is not within an environmental
+overlay zone. <b>This criterion is not applicable.</b></p>
+
+<!-- ============ 8. CONCLUSIONS ============ -->
+<div class="band">Conclusions</div>
+<p>The applicant has requested one Adjustment to reduce the required east side setback from 5 feet
+to 3 feet 6 inches in order to convert an existing detached garage to an accessory dwelling unit
+with a 120 square foot addition. As described in the findings above, the applicable approval
+criteria of Section 33.805.040.A-F are met or are not applicable, subject to the conditions of
+approval listed below. This land use review should therefore be approved.</p>
+
+<!-- ============ 9. ADMINISTRATIVE DECISION ============ -->
+<div class="band">Administrative Decision</div>
+<p>Approval of one Adjustment to reduce the required east side setback from 5 feet to 3 feet 6
+inches (PZC 33.110.250), to allow conversion of an existing detached garage to an accessory dwelling
+unit with a 120 square foot addition, per the approved plans, subject to the following conditions:</p>
+
+<ol class="cond" type="A">
+  <li>A finalized building permit must be obtained to document the approved project. As part of the
+  permit application submittal, each of the site plans and any additional drawings must reflect the
+  information and design approved by this land use review as indicated in Exhibits C.1-C.3. The
+  sheets on which this information appears must be labeled, &ldquo;Proposal and design as approved in
+  Case File # LU 26-880412 AD.&rdquo;</li>
+  <li>A historic resource assessment of the existing detached garage must be completed and submitted
+  to Land Use Services prior to issuance of a building permit for the work approved by this
+  decision.</li>
+</ol>
+
+<div class="signblock avoid">
+  <div>Staff Planner: Alex Rivera</div>
+  <div>Decision rendered by: <span class="sig">A Rivera</span> on August 7, 2026</div>
+  <div>By authority of the Director of Portland Permitting &amp; Development</div>
+  <div>Decision mailed: August 8, 2026</div>
+</div>
+
+<!-- ============ 10. AUTOMATED SYSTEM DISCLOSURE ============ -->
+<div class="band disclosure">Automated System Disclosure</div>
+
+<div class="qa">
+  <div class="q">Was an automated system used in this review?</div>
+  <div><b>Yes &mdash; and it materially influenced this review.</b> An automated screening system
+  produced a recommendation that a staff planner reviewed and accepted. The condition of approval
+  listed as Condition B above originated from that recommendation.</div>
+</div>
+
+<div class="kv wide">
+  <div class="k">System:</div>
+  <div class="v">Development Review Triage, v0.3 (pilot)</div>
+
+  <div class="k">Operated by:</div>
+  <div class="v">Portland Permitting &amp; Development, Land Use Services</div>
+
+  <div class="k">Risk classification:</div>
+  <div class="v">High &mdash; City AI Risk Model (Administrative Rule BTS-4.04)</div>
+
+  <div class="k">What it did:</div>
+  <div class="v">On July 10, 2026, the system screened the submitted application materials and
+  associated City records. It flagged that the structure&rsquo;s recorded year built (1923, County
+  Assessor import) is more than 80 years old, identifying a potential unidentified historic
+  resource, and recommended enhanced review and a condition of approval requiring a historic
+  resource assessment.</div>
+
+  <div class="k">What it did not do:</div>
+  <div class="v">The system cannot approve or deny an application, cannot alter City records, and
+  cannot contact applicants or neighbors. Under BTS-4.04, automated decision-making
+  &ldquo;without an appropriate level of human review, proportionate to the risk&rdquo; is
+  prohibited.</div>
+
+  <div class="k">Information considered:</div>
+  <div class="v">Application materials submitted by the applicant; City property record for the site
+  (including year built); zoning and overlay designations from City GIS; prior permit history for
+  the site.</div>
+
+  <div class="k">Information not considered:</div>
+  <div class="v">Applicant identity or demographic characteristics; property value or assessed
+  valuation; neighborhood income or demographic data.</div>
+
+  <div class="k">Human decision:</div>
+  <div class="v">The staff planner assigned to this case reviewed the recommendation and the record
+  it relied on, and accepted the recommendation. Final decision authority for this case rests with
+  Land Use Services, PP&amp;D.</div>
+</div>
+
+<div class="qa" style="margin-top:8pt">
+  <div class="q">Think something here is wrong?</div>
+  <div>You may report incorrect information used in this review and request that it be corrected.
+  The year built value above is one such record. Instructions for reporting an error and requesting
+  correction are included in Exhibit H and on the case page online. A correction request does not by
+  itself extend the appeal period described under PROCEDURAL INFORMATION.</div>
+</div>
+
+<p><b>Full record:</b> The complete system record and the step-by-step decision trace for this case
+are attached as <b>Exhibit H</b>.</p>
+
+<!-- ============ 11. PROCEDURAL INFORMATION ============ -->
+<div class="band">Procedural Information</div>
+
+<p>Zoning Code Section 33.700.080 states that land use review applications are reviewed under the
+regulations in effect at the time the application was submitted, provided that the application is
+complete at the time of submittal, or complete within 180 days. This application was submitted on
+June 24, 2026. The application was determined to be complete on July 8, 2026.</p>
+
+<p>ORS 227.178 states the City must issue a final decision on land use review applications within
+120 days of the application being deemed complete. The 120-day review period may be waived or
+extended at the request of the applicant. In this case, the applicant did not waive or extend the
+120-day review period. Unless further extended by the applicant, the 120 days will expire on:
+<b>November 5, 2026</b>.</p>
+
+<p>Some of the information contained in this report was provided by the applicant. As required by
+Zoning Code Section 33.800.060, the burden of proof is on the applicant to show that the approval
+criteria are met. Portland Permitting &amp; Development has independently reviewed the information
+submitted by the applicant and has included this information only where Portland Permitting &amp;
+Development has determined the information satisfactorily demonstrates compliance with the
+applicable approval criteria. This report is the decision of Portland Permitting &amp; Development
+with input from other City and public agencies.</p>
+
+<p><b>Conditions of Approval.</b> If approved, this project may be subject to a number of specific
+conditions, listed above. Compliance with the applicable conditions of approval must be documented
+in all related permit applications. These conditions of approval run with the land, unless modified
+by future land use reviews.</p>
+
+<p><b>Appealing this decision.</b> This decision may be appealed to the Hearings Officer, and if
+appealed a hearing will be held. Information on filing the appeal and the appeal form are available
+from the Portland Permitting &amp; Development website:
+https://www.portland.gov/ppd/zoning-land-use/land-use-review-fees-and-types/land-use-review-appeals.
+<b>Appeals must be received by 4:30 PM on August 22, 2026.</b> The completed appeal application form
+must be emailed to LandUseIntake@portlandoregon.gov and to the planner listed on the first page of
+this decision.</p>
+
+<p><b>Appeal fee.</b> The appeal fee for this Type II decision is $250. The appeal fee will be
+refunded if the appellant prevails. There is no fee for appeals filed by recognized organizations
+as defined in Title 3 of the City Code; fee waivers are also available to recognized organizations
+under the criteria in the appeal instructions.</p>
+
+<!-- ============ 12. EXHIBITS ============ -->
+<div class="band">Exhibits &mdash; Not Attached Unless Indicated</div>
+
+<div class="kv narrow">
+  <div class="k">A.</div><div class="v">Applicant&rsquo;s Statement</div>
+  <div class="k">B.</div><div class="v">Zoning Map (attached)</div>
+  <div class="k">C.</div><div class="v">Plans and Drawings Submitted<br>1. Site Plan (attached) &nbsp; 2. Floor Plan &nbsp; 3. Elevations</div>
+  <div class="k">D.</div><div class="v">Notification information<br>1. Request for response &nbsp; 2. Posting letter sent to applicant &nbsp; 3. Notice to be posted &nbsp; 4. Mailing list</div>
+  <div class="k">E.</div><div class="v">Agency Responses</div>
+  <div class="k">F.</div><div class="v">Correspondence: None</div>
+  <div class="k">G.</div><div class="v">Original LU Application</div>
+  <div class="k">H.</div><div class="v"><b>Automated System Disclosure</b><br>1. System Record (attached) &nbsp; 2. Decision Trace (attached)</div>
+</div>
+
+<!-- ============ 13. TITLE VI / ADA ============ -->
+<p class="smallnote" style="margin-top:12pt">The City of Portland ensures meaningful access to City
+programs, services, and activities to comply with Civil Rights Title VI and ADA Title II laws and
+reasonably provides: translation, interpretation, modifications, accommodations, alternative
+formats, auxiliary aids and services. To request these services, contact 503-823-7300, Relay
+Service: 711, or ppdinfo@portlandoregon.gov. For general City language access and accommodation
+requests, contact 503-823-4000, Relay Service: 711.</p>
+
+<!-- ================================================================= -->
+<!-- ==================== EXHIBIT H (new page) ======================== -->
+<!-- ================================================================= -->
+<div class="pagebreak">
+  <div class="exhibit-title">Exhibit H.1 &mdash; System Record</div>
+  <div class="exhibit-sub">Attachment to the Administrative Decision in Case File LU 26-880412 AD</div>
+  <div class="rule"></div>
+
+  <div class="kv wide">
+    <div class="k">System name:</div>
+    <div class="v">Development Review Triage</div>
+
+    <div class="k">Operator:</div>
+    <div class="v">Portland Permitting &amp; Development, Land Use Services</div>
+
+    <div class="k">Version:</div>
+    <div class="v">v0.3 (pilot) &mdash; in service since March 2, 2026</div>
+
+    <div class="k">Purpose:</div>
+    <div class="v">Screens incoming land use review applications against City records and flags
+    files that warrant enhanced staff review.</div>
+
+    <div class="k">Risk tier:</div>
+    <div class="v"><b>High</b> &mdash; City AI Risk Model (Administrative Rule BTS-4.04). A High tier
+    classification requires an appropriate level of human review, proportionate to the risk, before
+    any recommendation affects a decision.</div>
+
+    <div class="k">Human review point:</div>
+    <div class="v">A staff planner must review, accept, or reject every recommendation before it can
+    appear in a decision. The reviewing planner is named in the decision.</div>
+
+    <div class="k">Record of use for this case:</div>
+    <div class="v">Screened July 10, 2026; flagged; recommendation accepted by staff August 7, 2026.</div>
+  </div>
+
+  <div class="band sub">What this system can do</div>
+  <ul>
+    <li><b>CAN</b> read the submitted application, City property records, zoning and overlay data,
+    and permit history for the subject site.</li>
+    <li><b>CAN</b> flag an application for enhanced staff review.</li>
+    <li><b>CAN</b> recommend a condition of approval for staff consideration.</li>
+  </ul>
+
+  <div class="band sub">What this system cannot do</div>
+  <ul>
+    <li><b>CANNOT</b> approve or deny an application, or issue a decision of any kind.</li>
+    <li><b>CANNOT</b> create, alter, or delete any City record, including the property record it
+    reads.</li>
+    <li><b>CANNOT</b> contact applicants, property owners, neighbors, or agencies.</li>
+    <li><b>CANNOT</b> consider applicant identity, demographics, property value, or neighborhood
+    income.</li>
+  </ul>
+
+  <div class="band sub">Pilot to date (program aggregate, all cases)</div>
+  <div class="statgrid">
+    <div><span class="n">1,284</span><span class="l">Applications screened</span></div>
+    <div><span class="n">173</span><span class="l">Flagged for review</span></div>
+    <div><span class="n">38</span><span class="l">Overridden by staff</span></div>
+    <div><span class="n">12</span><span class="l">Record corrections filed</span></div>
+    <div><span class="n">3</span><span class="l">Outcomes changed</span></div>
+  </div>
+  <p class="smallnote" style="margin-top:5pt">&ldquo;Overridden by staff&rdquo; counts recommendations a
+  planner reviewed and rejected. &ldquo;Record corrections filed&rdquo; counts cases in which a
+  person reported that information used in a screening was incorrect and the underlying City record
+  was subsequently corrected.</p>
+
+  <!-- ---------- H.2 Decision Trace ---------- -->
+  <div class="exhibit-title" style="break-before: page;">Exhibit H.2 &mdash; Decision Trace</div>
+  <div class="exhibit-sub">Every step this system took on Case File LU 26-880412 AD, in order.
+  Times are Pacific.</div>
+  <div class="rule"></div>
+
+  <table class="trace">
+    <thead>
+      <tr>
+        <th class="seq">Seq</th>
+        <th>Timestamp</th>
+        <th>Actor</th>
+        <th>Action</th>
+        <th>Summary</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="sysrow">
+        <td class="seq">1</td><td class="ts">2026-07-10 09:12:00</td>
+        <td class="actor">System &mdash; Development Review Triage v0.3</td><td class="action">READ</td>
+        <td>Read the application materials submitted for LU 26-880412 AD: site plan, elevations, and the Adjustment narrative.</td>
+      </tr>
+      <tr class="sysrow">
+        <td class="seq">2</td><td class="ts">2026-07-10 09:12:40</td>
+        <td class="actor">System &mdash; Development Review Triage v0.3</td><td class="action">READ</td>
+        <td>Read the City property record for 4736 SE Ramona St, including the recorded year built of 1923 (County Assessor import).</td>
+      </tr>
+      <tr class="sysrow">
+        <td class="seq">3</td><td class="ts">2026-07-10 09:13:05</td>
+        <td class="actor">System &mdash; Development Review Triage v0.3</td><td class="action">READ</td>
+        <td>Read zoning and overlay data (City GIS) and the prior permit history for the site (PP&amp;D records).</td>
+      </tr>
+      <tr class="sysrow">
+        <td class="seq">4</td><td class="ts">2026-07-10 09:13:20</td>
+        <td class="actor">System &mdash; Development Review Triage v0.3</td><td class="action">ANALYZE</td>
+        <td>Compared the recorded year built to the 80-year screening threshold used to spot potential unidentified historic resources.</td>
+      </tr>
+      <tr class="flagrow">
+        <td class="seq">5</td><td class="ts">2026-07-10 09:13:22</td>
+        <td class="actor">System &mdash; Development Review Triage v0.3</td><td class="action">FLAG</td>
+        <td>Flagged the application: structure age over 80 years &mdash; potential unidentified historic resource.</td>
+      </tr>
+      <tr class="sysrow">
+        <td class="seq">6</td><td class="ts">2026-07-10 09:13:25</td>
+        <td class="actor">System &mdash; Development Review Triage v0.3</td><td class="action">RECOMMEND</td>
+        <td>Recommended enhanced review, and a condition requiring a historic resource assessment before a building permit is issued.</td>
+      </tr>
+      <tr class="humanrow">
+        <td class="seq">7</td><td class="ts">2026-07-15 13:40:00</td>
+        <td class="actor">Human &mdash; Staff Planner, Land Use Services</td><td class="action">HUMAN REVIEW</td>
+        <td>The staff planner in Land Use Services reviewed the flag and the recommendation against the application record.</td>
+      </tr>
+      <tr class="humanrow">
+        <td class="seq">8</td><td class="ts">2026-08-07 10:05:00</td>
+        <td class="actor">Human &mdash; Staff Planner, Land Use Services</td><td class="action">HUMAN DECISION</td>
+        <td>The staff planner approved the Adjustment with Condition B: a historic resource assessment must be completed prior to issuance of a building permit.</td>
+      </tr>
+      <tr class="humanrow">
+        <td class="seq">9</td><td class="ts">2026-08-08 08:00:00</td>
+        <td class="actor">Human &mdash; Staff Planner, Land Use Services</td><td class="action">NOTICE</td>
+        <td>Decision notice mailed to the applicant, the owners, and recognized organizations; published on Portland.gov.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="smallnote" style="margin-top:6pt">Machine-readable version:
+  <b>data/lu-26-880412-ad.trace.json</b> (schema:
+  <b>schema/decision-trace.schema.json</b>).</p>
+
+  <p class="smallnote">To report incorrect information used in this review and request a correction,
+  contact the staff planner named on the first page of this decision, or use the correction request
+  form on the case page at https://www.portland.gov/ppd/zoning-land-use/news/notices. A correction
+  request does not extend the appeal deadline stated under PROCEDURAL INFORMATION.</p>
+</div>
+
+</body>
+</html>

@@ -1,10 +1,11 @@
 {
-  "name": "pdx-claude-hackathon-08082026",
+  "name": "pdx-decision-receipts",
   "version": "1.0.0",
-  "description": "",
+  "description": "Public decisions deserve receipts - a civic disclosure standard for algorithmic involvement in government decisions, rendered in Portland's own web and document language (concept demonstration)",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "serve": "serve site/root"
   },
   "keywords": [],
   "author": "",

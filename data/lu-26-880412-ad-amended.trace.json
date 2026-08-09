@@ -1,0 +1,87 @@
+{
+  "trace_id": "lu-26-880412-ad-amended",
+  "status": "hypothetical",
+  "supersedes": "lu-26-880412-ad",
+  "superseded_by": null,
+  "decision": {
+    "case_number": "LU 26-880412 AD (Amended)",
+    "type": "Adjustment Review — Type II administrative decision (amended)",
+    "title": "Notice of a Land Use Decision LU 26-880412 AD (Amended)",
+    "site_address": "4736 SE Ramona St, Portland, OR",
+    "decided_on": "2026-08-08",
+    "mailed_on": "2026-08-08",
+    "appeal_deadline": "2026-08-22T16:30:00-07:00"
+  },
+  "system": {
+    "id": "dev-review-triage",
+    "name": "Development Review Triage",
+    "operator": "Portland Permitting & Development",
+    "version": "v0.3 pilot",
+    "risk_tier": "high",
+    "inventory_path": "/ai/inventory/development-review-triage/"
+  },
+  "authority": {
+    "can": [
+      "Read application materials and city records",
+      "Flag applications for enhanced review",
+      "Recommend conditions of approval"
+    ],
+    "cannot": [
+      "Approve or deny an application",
+      "Alter city records",
+      "Contact applicants",
+      "Issue decisions"
+    ]
+  },
+  "information": {
+    "considered": [
+      { "item": "Application materials (submitted plans and Adjustment narrative)", "source": "Application materials" },
+      { "item": "Property record, including corrected year built", "source": "County Assessor import" },
+      { "item": "Zoning and overlays", "source": "City GIS" },
+      { "item": "Prior permits", "source": "PP&D records" }
+    ],
+    "not_considered": [
+      "Applicant identity or demographics",
+      "Property value",
+      "Neighborhood income"
+    ]
+  },
+  "events": [
+    { "seq": 1, "ts": "2026-07-10T09:12:00-07:00", "actor": "system", "kind": "read", "summary": "Read the application materials submitted for LU 26-880412 AD: site plan, elevations, and the Adjustment narrative." },
+    { "seq": 2, "ts": "2026-07-10T09:12:40-07:00", "actor": "system", "kind": "read", "summary": "Read the City property record for 4736 SE Ramona St, including the recorded year built of 1923 (County Assessor import)." },
+    { "seq": 3, "ts": "2026-07-10T09:13:05-07:00", "actor": "system", "kind": "read", "summary": "Read zoning and overlay data (City GIS) and the prior permit history for the site (PP&D records)." },
+    { "seq": 4, "ts": "2026-07-10T09:13:20-07:00", "actor": "system", "kind": "analyze", "summary": "Compared the recorded year built to the 80-year screening threshold used to spot potential unidentified historic resources." },
+    { "seq": 5, "ts": "2026-07-10T09:13:22-07:00", "actor": "system", "kind": "flag", "summary": "Flagged the application: structure age over 80 years — potential unidentified historic resource." },
+    { "seq": 6, "ts": "2026-07-10T09:13:25-07:00", "actor": "system", "kind": "recommend", "summary": "Recommended enhanced review, and a condition requiring a historic resource assessment before a building permit is issued." },
+    { "seq": 7, "ts": "2026-07-15T13:40:00-07:00", "actor": "human", "kind": "human_review", "summary": "The staff planner in Land Use Services reviewed the flag and the recommendation against the application record." },
+    { "seq": 8, "ts": "2026-08-07T10:05:00-07:00", "actor": "human", "kind": "human_decision", "summary": "The staff planner approved the Adjustment with Condition B: a historic resource assessment must be completed prior to issuance of a building permit." },
+    { "seq": 9, "ts": "2026-08-08T08:00:00-07:00", "actor": "human", "kind": "notice", "summary": "Decision notice mailed to the applicant, the owners, and recognized organizations; published on Portland.gov." },
+    { "seq": 10, "ts": "2026-08-08T11:22:00-07:00", "actor": "human", "kind": "correction", "summary": "The owner used \"Report incorrect information\" on the notice to challenge the recorded year built of 1923." },
+    { "seq": 11, "ts": "2026-08-08T13:05:00-07:00", "actor": "human", "kind": "correction", "summary": "City staff corrected the property record: year built 1993. The 1923 entry was an error in the County Assessor import." },
+    { "seq": 12, "ts": "2026-08-08T13:30:00-07:00", "actor": "system", "kind": "analyze", "summary": "Re-screened the application against the corrected property record (year built 1993)." },
+    { "seq": 13, "ts": "2026-08-08T13:31:00-07:00", "actor": "system", "kind": "recommend", "summary": "No historic-resource flag raised; no condition recommended. The earlier flag and recommendation no longer apply." },
+    { "seq": 14, "ts": "2026-08-08T14:15:00-07:00", "actor": "human", "kind": "human_decision", "summary": "The staff planner amended the decision to remove Condition B. The approval and the Adjustment are otherwise unchanged." },
+    { "seq": 15, "ts": "2026-08-08T15:00:00-07:00", "actor": "human", "kind": "notice", "summary": "Amended decision notice mailed and published; it supersedes the decision rendered August 7, 2026." }
+  ],
+  "output": {
+    "recommendation": "After correction: no enhanced review and no condition recommended.",
+    "factors": [
+      { "name": "Recorded year built (corrected)", "detail": "1993 (County Assessor import, corrected August 8, 2026)", "weight": "primary" },
+      { "name": "Age screening threshold", "detail": "Structures older than 80 years are screened as potential unidentified historic resources. This structure is 33 years old.", "weight": "secondary" },
+      { "name": "Review type", "detail": "Adjustment Review, Type II administrative decision.", "weight": "minor" }
+    ]
+  },
+  "human_decision": {
+    "role": "Staff Planner, Land Use Services",
+    "action": "modified",
+    "statement": "After the property record was corrected, the staff planner amended the decision and removed Condition B. Final authority: Land Use Services."
+  },
+  "challenge": {
+    "report_incorrect_information": "If a fact this system relied on is wrong, use \"Report incorrect information\" on this notice. This amended decision is the result of that process: the recorded year built was corrected from 1923 to 1993 and Condition B was removed.",
+    "appeal": {
+      "to": "Hearings Officer",
+      "deadline": "August 22, 2026 4:30 PM",
+      "fee": "$250"
+    }
+  }
+}
