@@ -2,9 +2,9 @@
 
 **Public decisions deserve receipts.**
 
-[![Open in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts)
+[![Open in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://joshuasundance-pdx-decision-receipts.hf.space/demo/)
 
-**Live demo:** [huggingface.co/spaces/joshuasundance/pdx-decision-receipts](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts) — the tour starts at `/demo/`.
+**Live demo:** [joshuasundance-pdx-decision-receipts.hf.space/demo](https://joshuasundance-pdx-decision-receipts.hf.space/demo/) — the guided tour, straight into the app.
 
 > **The 30-second pitch.** When a city decision touches your life — a permit, a citation — and an
 > algorithm was involved, you find out… never. Portland passed the rule this March: AI use must be
@@ -14,7 +14,7 @@
 > authority, and how to challenge it — with the full machine-readable trace attached. We built it
 > into real portland.gov pages and a real mailed decision notice, so adopting it means adding a
 > section, not a system. And it's live —
-> [open the demo](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts).
+> [open the demo](https://joshuasundance-pdx-decision-receipts.hf.space/demo/).
 
 ![The receipt: a Portland land-use decision notice with a native Automated System Disclosure](docs/img/02-receipt.png)
 
@@ -179,7 +179,7 @@ Full accounting in **[PROVENANCE.md](PROVENANCE.md)**.
 
 ## Run it
 
-Hosted: the [Hugging Face Space](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts)
+Hosted: the [Hugging Face Space](https://joshuasundance-pdx-decision-receipts.hf.space/demo/)
 runs the Docker image below. Locally, either:
 
 ```bash

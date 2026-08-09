@@ -15,8 +15,8 @@ the printed PDF (`pdf/LU-26-880412-AD-DECISION-NOTICE.pdf`) in hand or open in a
 
 **Navigation safety net:** `/demo/` is a guided-tour hub with numbered cards for every stop — keep it
 as tab zero and you never have to type a URL. The whole site is also live on the public internet at
-**huggingface.co/spaces/joshuasundance/pdx-decision-receipts** — if localhost dies, present from
-there (and it's a nice closing line that the demo is already deployed in a container).
+**joshuasundance-pdx-decision-receipts.hf.space/demo/** — if localhost dies, present from
+there (use that direct URL, not the huggingface.co page — the iframe there blocks PDFs) (and it's a nice closing line that the demo is already deployed in a container).
 
 **Say this in one breath, early — the judges are scoring honest demos:**
 > Everything you'll see that's a *page* is real Portland — real markup, real rule text, real appeal
