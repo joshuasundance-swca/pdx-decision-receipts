@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/joshuasundance-swca/pdx-decision-receipts/blob/main/schema/decision-trace.schema.json",
+  "title": "Decision Trace",
+  "description": "A machine-readable account of an automated system's role in one government decision. Every disclosure surface (web notice, mailed PDF, trace appendix) renders from a conforming trace. status=hypothetical is required for concept demonstrations; production traces would be emitted by the deciding system of record.",
+  "type": "object",
+  "required": ["trace_id", "status", "decision", "system", "authority", "information", "events", "output", "human_decision", "challenge"],
+  "additionalProperties": false,
+  "properties": {
+    "trace_id": { "type": "string" },
+    "status": { "enum": ["hypothetical", "production"] },
+    "supersedes": { "type": ["string", "null"] },
+    "superseded_by": { "type": ["string", "null"] },
+    "decision": {
+      "type": "object",
+      "required": ["case_number", "type", "title", "site_address", "decided_on", "mailed_on", "appeal_deadline"],
+      "properties": {
+        "case_number": { "type": "string" },
+        "type": { "type": "string" },
+        "title": { "type": "string" },
+        "site_address": { "type": "string" },
+        "decided_on": { "type": "string" },
+        "mailed_on": { "type": "string" },
+        "appeal_deadline": { "type": "string" }
+      }
+    },
+    "system": {
+      "type": "object",
+      "required": ["id", "name", "operator", "version", "risk_tier", "inventory_path"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "operator": { "type": "string" },
+        "version": { "type": "string" },
+        "risk_tier": { "enum": ["minimal", "limited_transparency", "high", "unacceptable"] },
+        "inventory_path": { "type": "string" }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "required": ["can", "cannot"],
+      "properties": {
+        "can": { "type": "array", "items": { "type": "string" } },
+        "cannot": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "information": {
+      "type": "object",
+      "required": ["considered", "not_considered"],
+      "properties": {
+        "considered": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "source"],
+            "properties": { "item": { "type": "string" }, "source": { "type": "string" } }
+          }
+        },
+        "not_considered": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["seq", "ts", "actor", "kind", "summary"],
+        "properties": {
+          "seq": { "type": "integer" },
+          "ts": { "type": "string" },
+          "actor": { "enum": ["system", "human"] },
+          "kind": { "enum": ["read", "analyze", "flag", "recommend", "human_review", "human_decision", "correction", "notice"] },
+          "summary": { "type": "string" }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["recommendation", "factors"],
+      "properties": {
+        "recommendation": { "type": "string" },
+        "factors": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "detail", "weight"],
+            "properties": {
+              "name": { "type": "string" },
+              "detail": { "type": "string" },
+              "weight": { "enum": ["primary", "secondary", "minor"] }
+            }
+          }
+        }
+      }
+    },
+    "human_decision": {
+      "type": "object",
+      "required": ["role", "action", "statement"],
+      "properties": {
+        "role": { "type": "string" },
+        "action": { "enum": ["accepted", "overrode", "modified"] },
+        "statement": { "type": "string" }
+      }
+    },
+    "challenge": {
+      "type": "object",
+      "required": ["report_incorrect_information", "appeal"],
+      "properties": {
+        "report_incorrect_information": { "type": "string" },
+        "appeal": {
+          "type": "object",
+          "required": ["to", "deadline", "fee"],
+          "properties": {
+            "to": { "type": "string" },
+            "deadline": { "type": "string" },
+            "fee": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
