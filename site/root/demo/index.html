@@ -42,6 +42,15 @@
   .level{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--pdx-blue);border-radius:10px;padding:16px 20px}
   .level b{display:block;color:var(--pdx-blue-dark);margin-bottom:4px}
   .level span{font-size:14.5px;color:var(--muted)}
+  .truth{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:8px}
+  .truth > div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+  .truth b.label{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+  .truth .real{border-left:5px solid var(--green)}
+  .truth .real b.label{color:var(--green)}
+  .truth .hypo{border-left:5px solid #d97706}
+  .truth .hypo b.label{color:var(--amber-ink)}
+  .truth ul{padding-left:20px;font-size:14.5px;color:var(--ink)}
+  .truth li{margin-bottom:6px}
   blockquote{background:#eef3f8;border-left:5px solid var(--pdx-blue);border-radius:0 10px 10px 0;padding:16px 22px;margin:24px 0;font-size:15.5px}
   blockquote .cite{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-style:normal}
   footer{border-top:1px solid var(--line);margin-top:48px;padding-top:20px;font-size:14px;color:var(--muted);text-align:center}
@@ -72,6 +81,34 @@
       <li><b>Who had final authority?</b></li>
       <li><b>How do I challenge or correct it?</b></li>
     </ol>
+  </div>
+
+  <h2 class="section">Why this exists</h2>
+  <p class="section-sub">The plain-language case, in three steps.</p>
+  <div class="cards">
+    <div class="card">
+      <h3>The rule is already here</h3>
+      <p>Portland's Administrative Rule <b>BTS-4.04</b>, effective March 6, 2026, requires public
+      disclosure of AI use, a public inventory of approved systems, and human review proportionate
+      to risk. Automated decision-making without appropriate human review, where outcomes could
+      significantly affect someone, is a <b>prohibited use</b>. The city has the rule.</p>
+    </div>
+    <div class="card">
+      <h3>The disclosure isn't</h3>
+      <p>Governments publish registries about <i>systems</i> — Amsterdam, the UK, New York,
+      Portland's own inventory. But when a decision lands on a person, nothing in the notice says
+      what a machine did, on whose authority, or how to challenge it. France mandates a one-line
+      version; U.S. credit denials have disclosed the scorer since 1970. Nobody sends the full
+      account.</p>
+    </div>
+    <div class="card">
+      <h3>So we built the instrument</h3>
+      <p>A <b>decision receipt</b>: six plain-language answers on the notice a resident already
+      gets, backed by a machine-readable trace — on the web and in the mailed document. Built in
+      Portland's own page and document language, so adopting it means adding a section, not a
+      system. It makes an automated system's behavior legible to someone who isn't an engineer:
+      <b>what it did, on whose authority, and how to stop it.</b></p>
+    </div>
   </div>
 
   <h2 class="section">The tour</h2>
@@ -146,6 +183,32 @@
     <div class="level"><b>L1 — the box</b><span>Six answers in plain language on the notice itself. Every load-bearing term defined where it's used.</span></div>
     <div class="level"><b>L2 — factors &amp; provenance</b><span>What was considered and what was not, how much each factor mattered, which city system each fact came from, and what the human reviewer did.</span></div>
     <div class="level"><b>L3 — the trace</b><span>The full timestamped event log — on the web as a trace view, in the mail as Exhibit H.</span></div>
+  </div>
+
+  <h2 class="section">Declared plainly: what's real, what's not</h2>
+  <p class="section-sub">The judges are scoring honest demos. So is the public. Here's the full split.</p>
+  <div class="truth">
+    <div class="real">
+      <b class="label">Real</b>
+      <ul>
+        <li>The portland.gov markup, styling, and page structure — cloned, not imitated</li>
+        <li>Every quote from Administrative Rule BTS-4.04, and its March 6, 2026 effective date</li>
+        <li>The land-use notice format, fields, and appeal mechanics ($250 fee, Hearings Officer, appeal windows)</li>
+        <li>Portland's AI inventory and its one real entry — Microsoft Copilot Chat Basic</li>
+        <li>Portland's photo enforcement program and its sworn-officer review requirement</li>
+        <li>Portland's seven-year policy lineage, from the 2019 privacy principles to the 2025 algorithmic rent-setting ban</li>
+      </ul>
+    </div>
+    <div class="hypo">
+      <b class="label">Hypothetical — labeled on every surface</b>
+      <ul>
+        <li>All three AI systems, including <i>Development Review Triage</i> — Portland does not use AI to review land-use cases</li>
+        <li>Case LU 26-880412 AD, citation TSC 26-004417, and every trace in the repo (<code>"status": "hypothetical"</code> is required by the schema)</li>
+        <li>Every person named — applicants, owners, the planner, the reviewing officer</li>
+        <li>Every statistic on the system record page</li>
+        <li>The disclosure format itself — that's the proposal</li>
+      </ul>
+    </div>
   </div>
 
   <blockquote>
