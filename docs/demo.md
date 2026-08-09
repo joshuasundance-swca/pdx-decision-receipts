@@ -3,6 +3,11 @@
 **Setup before you start:** `npx serve site/root` running; four tabs pre-opened in click-path order;
 the printed PDF (`pdf/LU-26-880412-AD-DECISION-NOTICE.pdf`) in hand or open in a fifth tab.
 
+**Navigation safety net:** `/demo/` is a guided-tour hub with numbered cards for every stop — keep it
+as tab zero and you never have to type a URL. The whole site is also live on the public internet at
+**huggingface.co/spaces/joshuasundance/pdx-decision-receipts** — if localhost dies, present from
+there (and it's a nice closing line that the demo is already deployed in a container).
+
 **Say this in one breath, early — the judges are scoring honest demos:**
 > Everything you'll see that's a *page* is real Portland — real markup, real rule text, real appeal
 > mechanics. Everything you'll see that's *AI* is hypothetical and labeled on every screen. Portland
@@ -97,6 +102,15 @@ Hold up the PDF (or show it full-screen).
 > And the honest coda: everything AI here is hypothetical and labeled. But Portland already sends
 > machine-initiated decisions to people's mailboxes — the safety cameras are automated enforcement
 > today. This problem isn't hypothetical. Only our example is.
+
+**Optional +30s — prove the coda.** Open
+`/transportation/photo-enforcement/citation-tsc-26-004417/`:
+
+> We didn't leave that as a talking point — we built it. A speed-camera citation as a receipt: the
+> camera measured and photographed, and it was *not allowed* to issue a citation, decide who was
+> driving, or set the fine — a sworn officer reviewed the evidence and decided. Real program, real
+> human-review requirement; only the citation is fictional. The receipt format works for the
+> automation Portland has today, not just the AI that's coming.
 
 ---
 

@@ -85,6 +85,36 @@ Nothing below is real, and nothing below is attributable to any real person or p
 - **Dates and deadlines** on the fictional notice (decided 2026-08-07, mailed 2026-08-08, appeal
   deadline 2026-08-22 4:30 PM) — patterned on real appeal windows, but attached to an invented case.
 
+### The photo enforcement example — a real program, a fictional instance
+
+Portland's photo enforcement program is **real, present-day automated enforcement**: fixed speed
+safety cameras measure vehicle speed and photograph vehicles, and a sworn police officer reviews the
+evidence before any citation is issued. That program, and that human-review step, are real. What is
+hypothetical is (a) this specific citation and everyone in it, and (b) the AI-disclosure treatment —
+the receipt, the trace, and the inventory row. Portland does not publish a decision receipt for photo
+enforcement citations today. That is the point of the example. Its inventory row is badged
+**"real program — hypothetical disclosure"** rather than "hypothetical — concept demo" for exactly
+this reason.
+
+Everything in the list below is invented:
+
+| Constant | Value | Note |
+|---|---|---|
+| Citation number | TSC 26-004417 | Invented; not a real citation number or a real numbering format |
+| Violation location | SE Division St at SE 130th Ave (eastbound), Portland, OR | A plausible Portland arterial location; not an assertion that a camera is sited there |
+| Measured speed | 47 mph in a posted 30 mph zone (17 mph over) | Invented |
+| Violation moment | August 3, 2026, 7:41:12 p.m. | Invented |
+| Reviewing officer | "Officer D. Okafor", Portland Police Bureau | Fictional. No real Portland Police officer is named |
+| Contact | Photo Enforcement Program, PBOT, 503-555-0177 | Fictional 555 number; no real staff member is named |
+| Neighborhood | Powellhurst-Gilbert | Real neighborhood, attached to an invented case |
+| System record | "Fixed Photo Enforcement (speed safety camera)", v2.1, high risk | The *program* is real; this version string, risk tier, authority table, and inventory row are our invention |
+| Dates | issued 2026-08-06, mailed 2026-08-07, respond by 2026-09-08 | Invented, patterned on a roughly 30-day response window |
+| The trace | `data/tsc-26-004417.trace.json` | `"status": "hypothetical"`, machine-readably |
+
+We deliberately did **not** invent legal specifics for this example. The page says to respond to the
+citation to contest it in court and that the fee is "varies; listed on the citation" — no statute
+number, no court fee amount, and no procedural detail we could not verify against a primary source.
+
 ## Honesty rules we held ourselves to
 
 1. **Every page we authored or modified carries a demonstration banner** stating that it is a

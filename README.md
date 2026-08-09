@@ -175,6 +175,8 @@ No network access is required for any of it.
 | The guided tour at `/demo/` | The real notices feed — one entry marked **● Automated system disclosure** |
 | ![The amended decision](docs/img/03-amended.png) | ![The system record](docs/img/04-system-record.png) |
 | The amended decision — the correction story | The system record: authority, data, human review |
+| ![The speed-camera citation receipt](docs/img/06-citation.png) | ![Portland's AI inventory, extended](docs/img/05-inventory.png) |
+| Today's example: a speed-camera citation as a receipt (real program, hypothetical instance) | Portland's real AI inventory beside our labeled hypothetical rows |
 
 ## Repo map
 
