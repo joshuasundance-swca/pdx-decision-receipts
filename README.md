@@ -6,6 +6,16 @@
 
 **Live demo:** [huggingface.co/spaces/joshuasundance/pdx-decision-receipts](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts) — the tour starts at `/demo/`.
 
+> **The 30-second pitch.** When a city decision touches your life — a permit, a citation — and an
+> algorithm was involved, you find out… never. Portland passed the rule this March: AI use must be
+> disclosed, humans must review. But nobody's designed what a *resident actually receives*. So we
+> built it. Every algorithmically-touched decision answers six questions in plain language — what
+> happened, what the system did, what it was *not allowed* to do, what data it used, who had final
+> authority, and how to challenge it — with the full machine-readable trace attached. We built it
+> into real portland.gov pages and a real mailed decision notice, so adopting it means adding a
+> section, not a system. And it's live —
+> [open the demo](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts).
+
 ![The receipt: a Portland land-use decision notice with a native Automated System Disclosure](docs/img/02-receipt.png)
 
 Portland already has the rule. Administrative Rule **BTS-4.04, "Artificial Intelligence Use and
@@ -130,6 +140,29 @@ What exists nowhere: the **full per-case account — what the system did and was
 the data it used, the human who decided, and how to challenge and correct it — with a
 machine-readable trace as an appendix, embedded in the resident's existing notice, on the web and in
 the mail.** That assembly is this project.
+
+## Fair questions
+
+**"Isn't this just a mockup?"** The disclosure standard is the product. There's a
+[JSON Schema](schema/decision-trace.schema.json) under which a hypothetical trace cannot pass as a
+production one, two conforming traces in [`data/`](data/), and three renderers — the web receipt,
+the trace view, and the mailed Exhibit H — reading the same file. The cloned pages are the delivery
+vehicle, and they're labeled as a concept demonstration on every surface.
+
+**"Would the city actually do this?"** It rides mechanisms Portland already has: the decision
+notices it already mails, the exhibits those notices already attach, the AI inventory it already
+publishes, and a rule — BTS-4.04 — in effect since March 2026. Adopting this means adding a section
+to an existing document, not procuring a system.
+
+**"What does this have to do with AI governance?"** Governance a resident can't see isn't legible
+governance. The six questions are the governance prompt answered for one person's case: what the
+system did, on whose authority, and how to stop it — legible to someone who isn't an engineer.
+
+**"Why build the disclosure before Portland uses AI on decisions?"** Because retrofitted
+transparency is how you get registries nobody reads. And machine-initiated decisions already arrive
+in Portland mailboxes today — speed-camera citations are automated enforcement with a sworn-officer
+review step. The receipt format handles that case now; see the
+[citation example](site/root/transportation/photo-enforcement/citation-tsc-26-004417/index.html).
 
 ## What's real vs. hypothetical
 

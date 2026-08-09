@@ -1,5 +1,15 @@
 # Demo script — Decision Receipts (3–4 minutes)
 
+**The 30-second pitch (open with this, or use it any time someone asks "so what is it?"):**
+> When a city decision touches your life — a permit, a citation — and an algorithm was involved,
+> you find out… never. Portland passed the rule this March: AI use must be disclosed, humans must
+> review. But nobody's designed what a *resident actually receives*. So we built it: Decision
+> Receipts. Every algorithmically-touched decision answers six questions in plain language — what
+> happened, what the system did, what it was *not allowed* to do, what data it used, who had final
+> authority, and how to challenge it — with the full machine-readable trace attached. Built into
+> real portland.gov pages and a real mailed decision notice, so adopting it means adding a section,
+> not a system. And it's live — the whole thing is deployed right now.
+
 **Setup before you start:** `npx serve site/root` running; four tabs pre-opened in click-path order;
 the printed PDF (`pdf/LU-26-880412-AD-DECISION-NOTICE.pdf`) in hand or open in a fifth tab.
 
@@ -120,6 +130,21 @@ Hold up the PDF (or show it full-screen).
   trace cannot silently pass as a production one.
 - The authority table (can ✓ / cannot ✗) is the direct answer to the hackathon's governance prompt:
   what it did, on whose authority, and how to stop it.
+
+## If judges push back
+
+- **"Isn't this just a mockup?"** — The standard is the product: a schema where a hypothetical
+  trace can't pass as production, two conforming traces, three renderers reading one file. The
+  cloned pages are the delivery vehicle.
+- **"Would the city actually do this?"** — It rides mechanisms Portland already has: the notices,
+  the exhibits, the inventory, the rule. Adding a section, not procuring a system.
+- **"What's the governance angle?"** — The six questions answer the prompt for one person's case:
+  what it did, on whose authority, and how to stop it — legible to a non-engineer.
+- **"Why before the AI arrives?"** — Retrofitted transparency is how you get registries nobody
+  reads. And the cameras already mail machine-initiated citations today.
+
+**One sentence to keep if you keep nothing else:** *Portland has the rule; we built the missing
+instrument — the receipt a resident actually gets.*
 
 ## If something breaks
 

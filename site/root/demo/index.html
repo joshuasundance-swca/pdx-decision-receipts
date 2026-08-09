@@ -20,7 +20,9 @@
   header .sub{max-width:760px;margin:18px auto 0;font-size:15.5px;opacity:.85}
   header .sub strong{color:#fde68a}
   .wrap{max-width:1060px;margin:0 auto;padding:0 24px 64px}
-  .six{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:-28px auto 40px;max-width:900px;position:relative;box-shadow:0 8px 24px rgba(11,44,74,.12)}
+  .pitch{background:var(--card);border:1px solid var(--line);border-left:6px solid #b45309;border-radius:12px;padding:22px 28px;margin:-28px auto 24px;max-width:900px;position:relative;box-shadow:0 8px 24px rgba(11,44,74,.12);font-size:16px}
+  .pitch .lead{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:8px}
+  .six{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px;margin:0 auto 40px;max-width:900px;position:relative;box-shadow:0 8px 24px rgba(11,44,74,.12)}
   .six h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
   .six ol{columns:2;column-gap:36px;padding-left:22px;font-size:15.5px}
   .six li{margin-bottom:6px;break-inside:avoid}
@@ -70,6 +72,17 @@
 </header>
 
 <div class="wrap">
+
+  <div class="pitch">
+    <span class="lead">The 30-second pitch</span>
+    When a city decision touches your life — a permit, a citation — and an algorithm was involved,
+    you find out&hellip; <i>never</i>. Portland passed the rule this March: AI use must be
+    disclosed, humans must review. But nobody's designed what a <i>resident actually receives</i>.
+    So we built it. Every algorithmically-touched decision answers six questions in plain language,
+    with the full machine-readable trace attached — built into real portland.gov pages and a real
+    mailed decision notice, so adopting it means <b>adding a section, not a system</b>. And it's
+    live: you're looking at it.
+  </div>
 
   <div class="six">
     <h2>Every receipt answers six questions</h2>
@@ -209,6 +222,26 @@
         <li>The disclosure format itself — that's the proposal</li>
       </ul>
     </div>
+  </div>
+
+  <h2 class="section">Fair questions</h2>
+  <div class="levels">
+    <div class="level"><b>&ldquo;Isn't this just a mockup?&rdquo;</b>
+      <span>The standard is the product: a JSON Schema under which a hypothetical trace cannot pass
+      as production, two conforming traces, and three renderers — web receipt, trace view, mailed
+      Exhibit H — reading the same file. The cloned pages are the delivery vehicle.</span></div>
+    <div class="level"><b>&ldquo;Would the city actually do this?&rdquo;</b>
+      <span>It rides mechanisms Portland already has: the notices it already mails, the exhibits
+      those notices already attach, the inventory it already publishes, and a rule in effect since
+      March 2026. Adoption means adding a section, not procuring a system.</span></div>
+    <div class="level"><b>&ldquo;What does this have to do with AI governance?&rdquo;</b>
+      <span>Governance a resident can't see isn't legible governance. The six questions answer the
+      governance prompt for one person's case: what the system did, on whose authority, and how to
+      stop it — readable by someone who isn't an engineer.</span></div>
+    <div class="level"><b>&ldquo;Why build it before the AI arrives?&rdquo;</b>
+      <span>Retrofitted transparency is how you get registries nobody reads. And machine-initiated
+      decisions already reach Portland mailboxes — the speed-camera citation on this tour is
+      automated enforcement that exists today.</span></div>
   </div>
 
   <blockquote>
