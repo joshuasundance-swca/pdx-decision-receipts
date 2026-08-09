@@ -2,6 +2,8 @@
 
 **Public decisions deserve receipts.**
 
+[![Open in Hugging Face Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-md.svg)](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts)
+
 **Live demo:** [huggingface.co/spaces/joshuasundance/pdx-decision-receipts](https://huggingface.co/spaces/joshuasundance/pdx-decision-receipts) — the tour starts at `/demo/`.
 
 ![The receipt: a Portland land-use decision notice with a native Automated System Disclosure](docs/img/02-receipt.png)
@@ -138,6 +140,7 @@ the mail.** That assembly is this project.
 | The Microsoft Copilot Chat Basic inventory row | Every person named — applicant, owners, and planner "Alex Rivera" |
 | Land-use notice format, fields, and appeal mechanics ($250 fee, Hearings Officer, 14–21 day appeal windows) | Every statistic on the system record page |
 | Portland's ordinance/resolution history | Every decision trace in `data/` (`"status": "hypothetical"` is required by the schema) |
+| Portland's photo enforcement program and its sworn-officer review requirement | Citation **TSC 26-004417**, its trace, and everyone named in it |
 
 Full accounting in **[PROVENANCE.md](PROVENANCE.md)**.
 
